@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop ID by Bima - Panel & Bot WhatsApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --primary-dark: #27ae60;
+            --secondary: #3498db;
+            --accent: #9b59b6;
+            --accent-dark: #8e44ad;
+            --dark: #2c3e50;
+            --darker: #1a252f;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes logoSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            box-shadow: var(--shadow);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            animation: logoSpin 10s linear infinite;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            animation: slideUp 0.8s ease;
+        }
+
+        .title span {
+            color: var(--light);
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .main-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .main-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: var(--radius);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            color: var(--light);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-light);
+        }
+
+        .main-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-profile { border-top: 4px solid var(--secondary); }
+        .btn-vps { border-top: 4px solid var(--primary); }
+        .btn-sewa { border-top: 4px solid var(--accent); }
+        .btn-jadi { border-top: 4px solid #f39c12; }
+
+        .btn-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: var(--transition);
+        }
+
+        .main-btn:hover .btn-icon {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            min-height: 400px;
+            animation: slideUp 0.5s ease;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .profile-card {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            margin-bottom: 30px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .profile-card h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .profile-tagline {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-item i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 20px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .contact-info h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+
+        .contact-info p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .price-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .price-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-light);
+            border-color: var(--primary);
+        }
+
+        .price-item.selected {
+            border-color: var(--primary);
+            background: rgba(46, 204, 113, 0.1);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .price-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .price-item.selected::before {
+            opacity: 1;
+        }
+
+        .price-details {
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .detail-icon {
+            width: 30px;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .detail-label {
+            width: 80px;
+            font-weight: 500;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            flex: 1;
+            font-weight: 600;
+            color: var(--light);
+            text-align: right;
+        }
+
+        .detail-value.price {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .select-btn {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 10px 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .select-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .price-item.selected .select-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 25px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .features h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .features ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+
+        .features i {
+            color: var(--primary);
+        }
+
+        .whatsapp-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-note {
+            margin-top: 15px;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #2c3e50, #1a252f);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: modalSlide 0.5s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--light);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--light);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .selected-items {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--radius-sm);
+        }
+
+        .selected-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .selected-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .selected-item-details {
+            margin-bottom: 10px;
+        }
+
+        .selected-item-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .selected-item-detail:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label-small {
+            color: var(--gray);
+        }
+
+        .detail-value-small {
+            color: var(--light);
+            font-weight: 500;
+        }
+
+        .selected-item .remove-item {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            float: right;
+        }
+
+        .selected-item .remove-item:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .empty-selection {
+            text-align: center;
+            color: var(--gray);
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .total-price {
+            text-align: right;
+            padding: 15px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .total-price h4 {
+            font-size: 1.5rem;
+            color: var(--light);
+        }
+
+        #totalPrice {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .modal-note {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            padding: 20px 25px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-footer button {
+            padding: 12px 25px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .price-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .features ul {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+            
+            .modal-footer button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <i class="fas fa-store"></i>
+                </div>
+                <h1 class="title">Shop ID <span>by Bima</span></h1>
+                <p class="subtitle">Panel VPS & Bot WhatsApp Terpercaya</p>
+            </div>
+        </header>
+
+        <div class="main-buttons">
+            <button class="main-btn btn-profile" id="profileBtn">
+                <div class="btn-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span>Profil Toko</span>
+            </button>
+
+            <button class="main-btn btn-vps" id="vpsBtn">
+                <div class="btn-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <span>Panel VPS</span>
+            </button>
+
+            <button class="main-btn btn-sewa" id="sewaBtn">
+                <div class="btn-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <span>Sewa Bot</span>
+            </button>
+
+            <button class="main-btn btn-jadi" id="jadiBtn">
+                <div class="btn-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <span>Jadi Bot</span>
+            </button>
+        </div>
+
+        <div class="content-area">
+            <div class="content-section active" id="profileContent">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-img">
+                            <i class="fas fa-store fa-3x"></i>
+                        </div>
+                        <h2>Shop ID by Bima</h2>
+                        <p class="profile-tagline">Layanan Panel VPS & Bot WhatsApp Terpercaya</p>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>VPS Legal & Berkualitas</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Garansi 30 Hari</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-bolt"></i>
+                            <span>Server Stabil & Cepat</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-headset"></i>
+                            <span>Support 24/7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h3><i class="fas fa-phone-alt"></i> Kontak</h3>
+                        <p><i class="fab fa-whatsapp"></i> WhatsApp: 6282234292628</p>
+                        <p><i class="fas fa-envelope"></i> Email: shopidbybima@example.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="vpsContent">
+                <div class="section-header">
+                    <h2><i class="fas fa-server"></i> Panel VPS (Per Bulan)</h2>
+                    <p class="section-subtitle">Harga berdasarkan RAM</p>
+                </div>
+                
+                <div class="price-list" id="vpsList"></div>
+                
+                <div class="features">
+                    <h3><i class="fas fa-star"></i> Keunggulan</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> VPS Legal (Bukan Trial / Abuse)</li>
+                        <li><i class="fas fa-check"></i> Spesifikasi R32 C16</li>
+                        <li><i class="fas fa-check"></i> Panel Private & High Quality</li>
+                        <li><i class="fas fa-check"></i> Garansi 30 Hari</li>
+                        <li><i class="fas fa-check"></i> Server Stabil</li>
+                        <li><i class="fas fa-check"></i> Bukan Digital Ocean (DO)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content-section" id="sewaContent">
+                <div class="section-header">
+                    <h2><i class="fab fa-whatsapp"></i> Sewa Bot WhatsApp</h2>
+                    <p class="section-subtitle">Sewa Bot (Masuk Grup)</p>
+                </div>
+                
+                <div class="price-list" id="sewaList"></div>
+            </div>
+
+            <div class="content-section" id="jadiContent">
+                <div class="section-header">
+                    <h2><i class="fas fa-robot"></i> Jadi Bot (Nomor Sendiri)</h2>
+                    <p class="section-subtitle">Paket Jadi Bot WhatsApp</p>
+                </div>
+                
+                <div class="price-list" id="jadiList"></div>
+                
+                <div class="features">
+                    <h3><i class="fas fa-trophy"></i> Keuntungan Jadi Bot</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Bisa buka usaha sewa bot</li>
+                        <li><i class="fas fa-check"></i> Potensi cuan besar</li>
+                        <li><i class="fas fa-check"></i> Server aman & stabil</li>
+                        <li><i class="fas fa-check"></i> Fitur lengkap</li>
+                        <li><i class="fas fa-check"></i> Update rutin</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="whatsapp-section">
+            <button class="whatsapp-btn" id="whatsappBtn">
+                <i class="fab fa-whatsapp"></i>
+                <span>Kirim Pesan ke WhatsApp</span>
+            </button>
+            <p class="whatsapp-note">Klik untuk langsung chat ke nomor 6282234292628</p>
+        </div>
+
+        <div class="modal" id="confirmModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fab fa-whatsapp"></i> Konfirmasi Pengiriman</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Pesan akan dikirim ke nomor <strong>6282234292628</strong> melalui WhatsApp.</p>
+                    <div class="selected-items" id="selectedItems"></div>
+                    <div class="total-price">
+                        <h4>Total: <span id="totalPrice">Rp0</span></h4>
+                    </div>
+                    <p class="modal-note">Pastikan WhatsApp sudah terinstal di perangkat Anda.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel">Batal</button>
+                    <button class="btn-confirm" id="sendWhatsApp">Kirim ke WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>© 2023 Shop ID by Bima. All rights reserved.</p>
+            <p class="footer-note">Layanan terpercaya sejak 2020</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const priceData = {
+                vps: [
+                    { id: 1, produk: "Panel VPS 1 GB", harga: 1000, durasi: "1 Bulan" },
+                    { id: 2, produk: "Panel VPS 2 GB", harga: 2000, durasi: "1 Bulan" },
+                    { id: 3, produk: "Panel VPS 3 GB", harga: 2500, durasi: "1 Bulan" },
+                    { id: 4, produk: "Panel VPS 4 GB", harga: 3000, durasi: "1 Bulan" },
+                    { id: 5, produk: "Panel VPS 5 GB", harga: 3500, durasi: "1 Bulan" },
+                    { id: 6, produk: "Panel VPS 6 GB", harga: 4000, durasi: "1 Bulan" },
+                    { id: 7, produk: "Panel VPS 7 GB", harga: 4500, durasi: "1 Bulan" },
+                    { id: 8, produk: "Panel VPS 8 GB", harga: 5000, durasi: "1 Bulan" },
+                    { id: 9, produk: "Panel VPS 9 GB", harga: 6500, durasi: "1 Bulan" },
+                    { id: 10, produk: "Panel VPS 10 GB", harga: 7000, durasi: "1 Bulan" },
+                    { id: 11, produk: "Panel VPS Unlimited", harga: 10000, durasi: "1 Bulan" }
+                ],
+                sewa: [
+                    { id: 101, produk: "Sewa Bot WhatsApp", harga: 7000, durasi: "1 Bulan" },
+                    { id: 102, produk: "Sewa Bot WhatsApp", harga: 15000, durasi: "2 Bulan" },
+                    { id: 103, produk: "Sewa Bot WhatsApp", harga: 20000, durasi: "3 Bulan" },
+                    { id: 104, produk: "Sewa Bot WhatsApp", harga: 25000, durasi: "4 Bulan" },
+                    { id: 105, produk: "Sewa Bot WhatsApp", harga: 32000, durasi: "5 Bulan" }
+                ],
+                jadi: [
+                    { id: 201, produk: "Jadi Bot WhatsApp", harga: 10000, durasi: "1 Bulan" },
+                    { id: 202, produk: "Jadi Bot WhatsApp", harga: 18000, durasi: "2 Bulan" },
+                    { id: 203, produk: "Jadi Bot WhatsApp", harga: 28000, durasi: "3 Bulan" },
+                    { id: 204, produk: "Jadi Bot WhatsApp", harga: 38000, durasi: "5 Bulan" }
+                ]
+            };
+
+            const appState = {
+                selectedItems: [],
+                phoneNumber: '6282234292628'
+            };
+
+            const mainButtons = document.querySelectorAll('.main-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const confirmModal = document.getElementById('confirmModal');
+            const closeModalBtn = document.querySelector('.close-modal');
+            const cancelBtn = document.querySelector('.btn-cancel');
+            const sendWhatsAppBtn = document.getElementById('sendWhatsApp');
+            const selectedItemsContainer = document.getElementById('selectedItems');
+            const totalPriceElement = document.getElementById('totalPrice');
+
+            function formatRupiah(amount) {
+                return `Rp${amount.toLocaleString('id-ID')}`;
+            }
+
+            function renderPriceList(containerId, items, type) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = '';
+                
+                items.forEach(item => {
+                    const priceItem = document.createElement('div');
+                    priceItem.className = 'price-item';
+                    priceItem.dataset.id = item.id;
+                    priceItem.dataset.type = type;
+                    
+                    priceItem.innerHTML = `
+                        <div class="price-details">
+                            <div class="detail-row">
+                                <div class="detail-icon">📦</div>
+                                <div class="detail-label">PRODUK</div>
+                                <div class="detail-value">${item.produk}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-icon">💰</div>
+                                <div class="detail-label">HARGA</div>
+                                <div class="detail-value price">${formatRupiah(item.harga)}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-icon">⏳</div>
+                                <div class="detail-label">DURASI</div>
+                                <div class="detail-value">${item.durasi}</div>
+                            </div>
+                        </div>
+                        <button class="select-btn">
+                            <i class="fas fa-cart-plus"></i>
+                            Pilih Paket
+                        </button>
+                    `;
+                    
+                    container.appendChild(priceItem);
+                });
+                
+                document.querySelectorAll(`#${containerId} .select-btn`).forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const priceItem = this.closest('.price-item');
+                        const itemId = priceItem.dataset.id;
+                        const itemType = priceItem.dataset.type;
+                        
+                        let selectedItem;
+                        if (itemType === 'vps') {
+                            selectedItem = priceData.vps.find(item => item.id == itemId);
+                            selectedItem.category = 'Panel VPS';
+                        } else if (itemType === 'sewa') {
+                            selectedItem = priceData.sewa.find(item => item.id == itemId);
+                            selectedItem.category = 'Sewa Bot';
+                        } else if (itemType === 'jadi') {
+                            selectedItem = priceData.jadi.find(item => item.id == itemId);
+                            selectedItem.category = 'Jadi Bot';
+                        }
+                        
+                        if (priceItem.classList.contains('selected')) {
+                            appState.selectedItems = appState.selectedItems.filter(item => 
+                                !(item.id == itemId && item.category === selectedItem.category)
+                            );
+                            priceItem.classList.remove('selected');
+                            this.innerHTML = '<i class="fas fa-cart-plus"></i> Pilih Paket';
+                        } else {
+                            appState.selectedItems.push({
+                                ...selectedItem,
+                                category: selectedItem.category
+                            });
+                            priceItem.classList.add('selected');
+                            this.innerHTML = '<i class="fas fa-check"></i> Terpilih';
+                        }
+                        
+                        updateSelectedItemsDisplay();
+                    });
+                });
+            }
+
+            function updateSelectedItemsDisplay() {
+                selectedItemsContainer.innerHTML = '';
+                
+                if (appState.selectedItems.length === 0) {
+                    selectedItemsContainer.innerHTML = '<p class="empty-selection">Belum ada item yang dipilih</p>';
+                    totalPriceElement.textContent = 'Rp0';
+                    return;
+                }
+                
+                let total = 0;
+                
+                appState.selectedItems.forEach((item, index) => {
+                    const selectedItem = document.createElement('div');
+                    selectedItem.className = 'selected-item';
+                    selectedItem.innerHTML = `
+                        <div class="selected-item-details">
+                            <div class="selected-item-detail">
+                                <span class="detail-label-small">Kategori:</span>
+                                <span class="detail-value-small">${item.category}</span>
+                            </div>
+                            <div class="selected-item-detail">
+                                <span class="detail-label-small">📦 Produk:</span>
+                                <span class="detail-value-small">${item.produk}</span>
+                            </div>
+                            <div class="selected-item-detail">
+                                <span class="detail-label-small">💰 Harga:</span>
+                                <span class="detail-value-small">${formatRupiah(item.harga)}</span>
+                            </div>
+                            <div class="selected-item-detail">
+                                <span class="detail-label-small">⏳ Durasi:</span>
+                                <span class="detail-value-small">${item.durasi}</span>
+                            </div>
+                        </div>
+                        <button class="remove-item" data-index="${index}" title="Hapus item">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    
+                    selectedItemsContainer.appendChild(selectedItem);
+                    total += item.harga;
+                });
+                
+                totalPriceElement.textContent = formatRupiah(total);
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        removeSelectedItem(index);
+                    });
+                });
+            }
+
+            function removeSelectedItem(index) {
+                const removedItem = appState.selectedItems.splice(index, 1)[0];
+                
+                document.querySelectorAll('.price-item').forEach(item => {
+                    const itemId = item.dataset.id;
+                    const itemType = item.dataset.type;
+                    
+                    let match = false;
+                    if (itemType === 'vps' && removedItem.category === 'Panel VPS') {
+                        match = priceData.vps.find(vps => vps.id == itemId && vps.produk === removedItem.produk);
+                    } else if (itemType === 'sewa' && removedItem.category === 'Sewa Bot') {
+                        match = priceData.sewa.find(sewa => sewa.id == itemId && sewa.produk === removedItem.produk);
+                    } else if (itemType === 'jadi' && removedItem.category === 'Jadi Bot') {
+                        match = priceData.jadi.find(jadi => jadi.id == itemId && jadi.produk === removedItem.produk);
+                    }
+                    
+                    if (match) {
+                        item.classList.remove('selected');
+                        const btn = item.querySelector('.select-btn');
+                        if (btn) {
+                            btn.innerHTML = '<i class="fas fa-cart-plus"></i> Pilih Paket';
+                        }
+                    }
+                });
+                
+                updateSelectedItemsDisplay();
+            }
+
+            function changeActiveSection(sectionId) {
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(sectionId).classList.add('active');
+                
+                const activeContent = document.getElementById(sectionId);
+                activeContent.style.animation = 'none';
+                setTimeout(() => {
+                    activeContent.style.animation = 'slideUp 0.5s ease';
+                }, 10);
+            }
+
+            function createWhatsAppMessage() {
+                if (appState.selectedItems.length === 0) {
+                    return `Halo, saya tertarik dengan layanan Shop ID by Bima. Bisa info lebih lanjut?`;
+                }
+                
+                let message = `Halo, saya ingin memesan dari Shop ID by Bima:\n\n`;
+                
+                appState.selectedItems.forEach((item, index) => {
+                    message += `*Item ${index + 1}:*\n`;
+                    message += `📦 PRODUK: ${item.produk}\n`;
+                    message += `💰 HARGA: ${formatRupiah(item.harga)}\n`;
+                    message += `⏳ DURASI: ${item.durasi}\n`;
+                    message += `Kategori: ${item.category}\n\n`;
+                });
+                
+                const total = appState.selectedItems.reduce((sum, item) => sum + item.harga, 0);
+                message += `*TOTAL PEMBAYARAN:* ${formatRupiah(total)}\n\n`;
+                message += `*Data Pemesan:*\n`;
+                message += `Nama: \n`;
+                message += `Email/Telepon: \n`;
+                message += `Metode Pembayaran: [Transfer Bank/OVO/Dana/GoPay]\n\n`;
+                message += `Silakan konfirmasi ketersediaan dan cara pembayarannya. Terima kasih!`;
+                
+                return encodeURIComponent(message);
+            }
+
+            function openWhatsApp() {
+                const message = createWhatsAppMessage();
+                const url = `https://wa.me/${appState.phoneNumber}?text=${message}`;
+                window.open(url, '_blank');
+            }
+
+            // Inisialisasi
+            renderPriceList('vpsList', priceData.vps, 'vps');
+            renderPriceList('sewaList', priceData.sewa, 'sewa');
+            renderPriceList('jadiList', priceData.jadi, 'jadi');
+            
+            changeActiveSection('profileContent');
+            
+            // Event Listeners
+            mainButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const btnId = this.id;
+                    
+                    if (btnId === 'profileBtn') {
+                        changeActiveSection('profileContent');
+                    } else if (btnId === 'vpsBtn') {
+                        changeActiveSection('vpsContent');
+                    } else if (btnId === 'sewaBtn') {
+                        changeActiveSection('sewaContent');
+                    } else if (btnId === 'jadiBtn') {
+                        changeActiveSection('jadiContent');
+                    }
+                    
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        const animation = btnId === 'profileBtn' ? 'pulse' : 'bounce';
+                        this.style.animation = `${animation} 0.5s ease`;
+                    }, 10);
+                });
+            });
+            
+            whatsappBtn.addEventListener('click', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = 'pulse 0.5s ease';
+                }, 10);
+                
+                confirmModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                confirmModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            cancelBtn.addEventListener('click', () => {
+                confirmModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            confirmModal.addEventListener('click', (e) => {
+                if (e.target === confirmModal) {
+                    confirmModal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            sendWhatsAppBtn.addEventListener('click', () => {
+                openWhatsApp();
+                confirmModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                appState.selectedItems = [];
+                updateSelectedItemsDisplay();
+                
+                document.querySelectorAll('.price-item.selected').forEach(item => {
+                    item.classList.remove('selected');
+                    const btn = item.querySelector('.select-btn');
+                    if (btn) {
+                        btn.innerHTML = '<i class="fas fa-cart-plus"></i> Pilih Paket';
+                    }
+                });
+            });
+            
+            updateSelectedItemsDisplay();
+        });
+    </script>
+</body>
+</html>
